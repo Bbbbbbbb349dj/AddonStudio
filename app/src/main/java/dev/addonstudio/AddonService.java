@@ -1,0 +1,8 @@
+package dev.addonstudio;
+import android.app.*;import android.content.*;import android.os.*;
+public class AddonService extends Service {
+ static volatile String status="Stopped";static volatile long requests=0;private LoopServer server;private Engine engine;
+ @Override public IBinder onBind(Intent i){return null;}
+ @Override public int onStartCommand(Intent i,int flags,int startId){if(server!=null)return START_NOT_STICKY;NotificationManager nm=getSystemService(NotificationManager.class);nm.createNotificationChannel(new NotificationChannel("server","Local addon server",NotificationManager.IMPORTANCE_LOW));PendingIntent open=PendingIntent.getActivity(this,0,new Intent(this,MainActivity.class),PendingIntent.FLAG_IMMUTABLE|PendingIntent.FLAG_UPDATE_CURRENT);Notification n=new Notification.Builder(this,"server").setContentTitle("Addon Studio").setContentText("Local addon server · port 7000").setSmallIcon(android.R.drawable.ic_menu_share).setOngoing(true).setContentIntent(open).build();startForeground(7,n);try{engine=new Engine(new Store(this));server=new LoopServer(7000,path->{requests++;if(path.equals("/manifest.json"))return new LoopServer.Response(200,Engine.manifest().toString());if(path.equals("/health"))return new LoopServer.Response(200,"{\"status\":\"ok\"}");Core.Request r=Core.route(path);if(r!=null)return new LoopServer.Response(200,engine.streams(r).toString());return new LoopServer.Response(404,"{\"error\":\"not found\"}");});server.start();status="Running";}catch(Exception e){status="Failed: "+e.getMessage();stopSelf();}return START_NOT_STICKY;}
+ @Override public void onDestroy(){if(server!=null)server.close();if(engine!=null)engine.close();if(!status.startsWith("Failed"))status="Stopped";super.onDestroy();}
+}

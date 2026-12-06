@@ -1,0 +1,22 @@
+PASS directory links, deduplication and fences
+PASS heading category
+PASS movie route
+PASS episode route
+PASS reject episode for movie
+PASS reject series without episode
+PASS reject traversal
+PASS media URL with query
+PASS reject webpage as media
+PASS HTTPS only
+PASS reject URL credentials
+PASS block outbound loopback
+PASS block outbound private IPv4
+PASS block outbound private IPv6
+PASS quality sort
+PASS exact identifier boundaries
+PASS template expansion
+PASS real loopback HTTP request
+PASS HTTP not found
+PASS HTTP mutation blocked
+PASS CORS preflight
+21 checks passed
