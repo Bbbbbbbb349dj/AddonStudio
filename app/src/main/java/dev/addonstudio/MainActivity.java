@@ -1,5 +1,5 @@
 package dev.addonstudio;
-import android.Manifest;import android.app.*;import android.content.*;import android.content.pm.PackageManager;import android.graphics.Color;import android.os.*;import android.view.*;import android.widget.*;import android.text.*;import org.json.*;import java.util.*;import java.util.concurrent.*;
+import android.Manifest;import android.app.*;import android.content.*;import android.content.pm.PackageManager;import android.graphics.Color;import android.os.*;import android.view.*;import android.widget.*;import android.text.Editable;import android.text.TextWatcher;import org.json.*;import java.util.*;import java.util.concurrent.*;
 
 public class MainActivity extends Activity {
  private final int BG=Color.rgb(16,19,24),CARD=Color.rgb(32,40,48),TEXT=Color.rgb(235,242,247),MUTED=Color.rgb(161,179,190),ACCENT=Color.rgb(155,217,197);
