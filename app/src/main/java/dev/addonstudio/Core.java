@@ -60,6 +60,7 @@ public final class Core {
                 }
                 pos=Math.max(v+1,close+2);
                 if(v<=u||v-u>4096)continue;
+                if(!angled&&(v>=line.length()||line.charAt(v)!=')'))continue;
                 String url=line.substring(u,v);
                 String name=line.substring(open+1,close).replace("*","").trim();
                 if(name.isEmpty()||!https(url))continue;
